@@ -5,6 +5,7 @@ import { AuthModule } from './auth/auth.module';
 import { CitasModule } from './citas/citas.module';
 import { validateEnv } from './config/env.validation';
 import { HealthController } from './health.controller';
+import { HealthService } from './health.service';
 import { InventarioModule } from './inventario/inventario.module';
 import { LicenciasModule } from './licencias/licencias.module';
 import { MedicosModule } from './medicos/medicos.module';
@@ -27,5 +28,6 @@ import { UsersModule } from './users/users.module';
     LicenciasModule,
   ],
   controllers: [HealthController, ModulesController],
+  providers: [HealthService],
 })
 export class AppModule {}

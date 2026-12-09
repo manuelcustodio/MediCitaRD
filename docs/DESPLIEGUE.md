@@ -9,11 +9,13 @@ Esta guía publica MediCita RD en una URL pública **de prueba**. Está escrita 
 | Web | **Vercel** | `apps/web` (Next.js). Su ruta `/api/*` reenvía las peticiones a la API de Render. |
 
 ```
-Navegador ──► Vercel (web, https://medicita-rd.vercel.app)
+Navegador ──► Vercel (web, https://medi-cita-rd.vercel.app)
                  │  /api/*  (proxy del mismo dominio)
                  ▼
               Render (API, https://medicita-api.onrender.com) ──► Neon (PostgreSQL)
 ```
+
+> **URLs actuales del Grupo 5:** web `https://medi-cita-rd.vercel.app` · API `https://medicita-api.onrender.com` · repo `https://github.com/manuelcustodio/MediCitaRD`.
 
 > **¿Por qué la web reenvía `/api` en vez de llamar directo a Render?** La sesión viaja en una cookie `httpOnly`. Con el proxy, el navegador solo habla con el dominio de Vercel, y la cookie queda en ese dominio. Así no hacen falta cookies entre dominios, que los navegadores bloquean cada vez más.
 
@@ -23,7 +25,7 @@ Navegador ──► Vercel (web, https://medicita-rd.vercel.app)
 
 1. **El código debe estar en GitHub.** Haz tú el commit y el push de la rama que vas a publicar. Recomendado: fusionar `Jael` en `main` y publicar `main`. Si prefieres publicar `Jael`, elígela donde la guía dice "rama".
 2. **Crea las cuentas** en [neon.tech](https://neon.tech), [render.com](https://render.com) y [vercel.com](https://vercel.com). Lo más fácil es entrar con tu cuenta de GitHub en las tres. Los planes gratuitos alcanzan.
-3. **Elige ya el nombre del proyecto en Vercel**, porque define la URL de la web. En esta guía usamos `medicita-rd`, que da `https://medicita-rd.vercel.app`. Si ese nombre está ocupado, Vercel te dará otro; anótalo, porque lo usarás en Render (`WEB_URL`).
+3. **Elige ya el nombre del proyecto en Vercel**, porque define la URL de la web. En esta guía el proyecto quedó como `medi-cita-rd` → `https://medi-cita-rd.vercel.app`. Si usas otro nombre, anótalo: irá en Render (`WEB_URL`).
 4. **Genera dos secretos aleatorios** en una terminal, dentro de la carpeta del proyecto. Ejecuta el comando **dos veces** y guarda cada resultado en un lugar seguro, como un gestor de contraseñas. **Nunca los pegues en el repositorio**.
    ```powershell
    node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
@@ -118,7 +120,7 @@ Hay dos formas. La **A** usa el archivo [`render.yaml`](../render.yaml) del repo
    | `DATABASE_URL` | La cadena de Neon del paso 1. |
    | `JWT_SECRET` | El primer secreto que generaste. |
    | `INTERNAL_API_KEY` | El segundo secreto. |
-   | `WEB_URL` | La URL de Vercel que elegiste, por ejemplo `https://medicita-rd.vercel.app` (sin `/` al final). |
+   | `WEB_URL` | La URL de Vercel, por ejemplo `https://medi-cita-rd.vercel.app` (sin `/` al final). |
 
    El resto (`NODE_ENV=production`, `NODE_VERSION=22.16.0`, `JWT_EXPIRES_IN=8h` y `TRUST_PROXY=true`) ya viene en el archivo.
 4. Pulsa **Apply**. Render empieza el primer despliegue.
@@ -148,7 +150,7 @@ Hay dos formas. La **A** usa el archivo [`render.yaml`](../render.yaml) del repo
    | `DATABASE_URL` | La cadena de Neon |
    | `JWT_SECRET` | El primer secreto |
    | `INTERNAL_API_KEY` | El segundo secreto |
-   | `WEB_URL` | `https://medicita-rd.vercel.app` (tu URL de Vercel) |
+   | `WEB_URL` | `https://medi-cita-rd.vercel.app` (tu URL de Vercel) |
    | `JWT_EXPIRES_IN` | `8h` |
    | `TRUST_PROXY` | `true` |
 
@@ -181,7 +183,7 @@ Hay dos formas. La **A** usa el archivo [`render.yaml`](../render.yaml) del repo
 
    | Campo | Valor |
    |---|---|
-   | **Project Name** | `medicita-rd` (el nombre que elegiste en el paso 0) |
+   | **Project Name** | `medi-cita-rd` (o el nombre que elegiste en el paso 0) |
    | **Framework Preset** | Next.js (lo detecta solo) |
    | **Root Directory** | Pulsa **Edit** y elige **`apps/web`** |
    | **Build and Output Settings** | **No los cambies**: el archivo [`apps/web/vercel.json`](../apps/web/vercel.json) ya define la instalación (`npm ci` en la raíz del monorepo) y el build (`npm run build`). |
@@ -204,7 +206,7 @@ Hay dos formas. La **A** usa el archivo [`render.yaml`](../render.yaml) del repo
 
 ## 5. Verificar que todo funciona
 
-Abre tu URL de Vercel, por ejemplo `https://medicita-rd.vercel.app`, y recorre esta lista:
+Abre tu URL de Vercel, por ejemplo `https://medi-cita-rd.vercel.app`, y recorre esta lista:
 
 | # | Prueba | Resultado esperado |
 |---|---|---|

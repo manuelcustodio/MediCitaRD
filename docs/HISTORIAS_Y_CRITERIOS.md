@@ -1,9 +1,10 @@
-# Historias de usuario y criterios de aceptación: Épicas 1, 2, 3 y 4
+# Historias de usuario y criterios de aceptación: Épicas 1 a 5
 
 - [Épica 1: Configuración, gestión de usuarios y accesos](#épica-1-configuración-gestión-de-usuarios-y-accesos) (HU-01 a HU-08)
 - [Épica 2: Gestión Operativa (citas médicas)](#épica-2-gestión-operativa-citas-médicas) (HU-09 a HU-15)
 - [Épica 3: Gestión Logística (inventario)](#épica-3-gestión-logística-inventario) (HU-16 a HU-21)
 - [Épica 4: Gestión de Negocios (software y licencias)](#épica-4-gestión-de-negocios-software-y-licencias) (HU-22 a HU-26)
+- [Épica 5: Gestión Cloud Services](#épica-5-gestión-cloud-services) (HU-27 a HU-30)
 
 ## Épica 1: Configuración, gestión de usuarios y accesos
 
@@ -441,4 +442,30 @@ Una historia se considera terminada cuando:
 
 **Épica 2:** pagos en línea, notificaciones (correo, SMS o WhatsApp), recordatorios automáticos, lista de espera, excepciones de horario (feriados y vacaciones del médico), varios horarios por día para un mismo médico y edición de citas por el administrador.
 
-**Épica 1:** bloqueo por intentos fallidos, verificación de correo, recuperación de contraseña, autenticación multifactor, revocación de tokens en el servidor (lista negra), permisos granulares editables desde la interfaz y despliegue público.
+**Épica 1:** bloqueo por intentos fallidos, verificación de correo, recuperación de contraseña, autenticación multifactor, revocación de tokens en el servidor (lista negra) y permisos granulares editables desde la interfaz.
+
+---
+
+## Épica 5: Gestión Cloud Services
+
+> Como **equipo de la plataforma**, necesito un entorno de prueba en la nube con configuración externa, base de datos remota, comprobación de disponibilidad y registro básico de errores para demostrar el incremento sin depender de una máquina local.
+
+**Objetivo de negocio:** publicar MediCita RD en un entorno accesible (web + API + PostgreSQL), con variables de entorno fuera del código, health checks y un procedimiento reproducible de despliegue.
+
+| ID | Historia | Prioridad | Estado | Pruebas |
+|---|---|---|---|---|
+| HU-27 | Desplegar web y API en servicios cloud | Alta | ✅ Terminada | Demo pública, DESPLIEGUE.md |
+| HU-28 | Configuración externa (secretos y URLs) | Alta | ✅ Terminada | TU-51, TU-52, `.env.production.example` |
+| HU-29 | Conexión a base de datos del entorno y health | Alta | ✅ Terminada | TC-14b, TU-54, TU-55, `/api/health` y `/api/health/ready` |
+| HU-30 | Registro básico de errores en la API | Media | ✅ Terminada | TU-56, TU-57 |
+
+### Criterios (resumen)
+
+| ID | Criterio |
+|---|---|
+| CA-27.1 | La web pública (Vercel) y la API (Render) responden; el proxy `/api` de la web alcanza la API. |
+| CA-28.1 | En producción la API exige `WEB_URL`, `JWT_SECRET` e `INTERNAL_API_KEY` reales (no los de ejemplo). |
+| CA-29.1 | `GET /api/health` incluye `database: up\|down` sin autenticación; `GET /api/health/ready` responde 503 si la BD no está disponible. |
+| CA-30.1 | Los errores no controlados (5xx) se registran en el log de la API con método, ruta y stack. |
+
+**Épica 5 (fuera de alcance):** observabilidad avanzada (APM, Sentry), autoscaling, CDN personalizado, multi-región y pipelines CI/CD con aprobación formal.

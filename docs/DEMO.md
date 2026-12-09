@@ -4,6 +4,7 @@
 - [Épica 2: Gestión Operativa (citas)](#épica-2-gestión-operativa-citas-10-a-12-minutos) (10 a 12 minutos)
 - [Épica 3: Gestión Logística (inventario)](#épica-3-gestión-logística-inventario-10-a-12-minutos) (10 a 12 minutos)
 - [Épica 4: Gestión de Negocios (licencias)](#épica-4-gestión-de-negocios-licencias-8-a-10-minutos) (8 a 10 minutos)
+- [Épica 5: Gestión Cloud Services](#épica-5-gestión-cloud-services-6-a-8-minutos) (6 a 8 minutos)
 
 # Épica 1: Gestión de usuarios y accesos (8 a 10 minutos)
 
@@ -397,3 +398,30 @@ Credenciales: `centro@medicita.local` / `Demo12345!` y `admin@medicita.local` / 
 5. **Liberar** una asignación y ver que se libera el asiento.
 6. **Reportes**: valor DOP, listas de próximas/vencidas, Descargar CSV.
 7. **Admin → Licencias**: vista global de solo lectura; centro 2 no ve licencias ajenas (403).
+
+# Épica 5: Gestión Cloud Services (6 a 8 minutos)
+
+La épica demuestra el **entorno de prueba en la nube**: web, API, base de datos remota, configuración externa y comprobación de disponibilidad.
+
+## URLs del entorno
+
+| Pieza | URL |
+|---|---|
+| Web | https://medi-cita-rd.vercel.app |
+| API (health) | https://medicita-api.onrender.com/api/health |
+| API (ready) | https://medicita-api.onrender.com/api/health/ready |
+| Proxy web → API | https://medi-cita-rd.vercel.app/api/health |
+
+## Antes de empezar
+
+1. Si Render estuvo inactivo, abre primero el health de la API y espera `database: "up"`.
+2. Procedimiento completo: [DESPLIEGUE.md](DESPLIEGUE.md).
+
+## Guion
+
+1. Abrir la **web pública** y mostrar login con `paciente@medicita.local` / `Demo12345!`.
+2. Mostrar **`/api/health`**: `status: ok` y `database: up` (sin sesión).
+3. Mostrar **`/api/health/ready`**: 200 con el mismo informe.
+4. Explicar la **configuración externa**: variables en Render y Vercel (sin secretos en el repo); plantilla `.env.production.example`.
+5. Mencionar el **registro de errores**: filtro global que loguea fallos 5xx en los logs de Render.
+6. Opcional: un push a `main` redespliega Vercel y Render solos.

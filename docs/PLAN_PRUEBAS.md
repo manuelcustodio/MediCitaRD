@@ -1,4 +1,4 @@
-# Plan de pruebas y resultados: Épicas 1, 2 y 3
+# Plan de pruebas y resultados: Épicas 1 a 5
 
 ## Alcance
 
@@ -6,6 +6,7 @@
 - **Épica 2:** médicos y horarios; el ciclo de vida de la cita (crear, consultar, actualizar, reprogramar, confirmar, cerrar y cancelar); las reglas de negocio R1 a R10; los filtros por estado, fecha y responsable; el historial de cambios y el reporte de operaciones (JSON y CSV).
 - **Épica 3:** recursos del inventario (insumos con lotes y equipos); entradas, salidas, ajustes, asignaciones, devoluciones y consumo en citas; las reglas L1 a L10 (FEFO, alertas y concurrencia); la disponibilidad, el historial de movimientos y los reportes de existencias y movimientos (JSON y CSV).
 - **Épica 4:** software y licencias; asignación a médicos/equipos/áreas; reglas N1–N10; vigencia, asientos y reportes de uso/vencimiento (JSON y CSV).
+- **Épica 5:** despliegue cloud (Vercel + Render + Neon); configuración externa; health/readiness con BD; registro básico de errores 5xx.
 
 Las historias, los criterios y las reglas están en [HISTORIAS_Y_CRITERIOS.md](HISTORIAS_Y_CRITERIOS.md).
 
@@ -223,6 +224,17 @@ Archivo: [despliegue.spec.ts](../apps/api/src/config/despliegue.spec.ts). Ademá
 | TU-51 | `validateEnv` en producción con el `JWT_SECRET` de ejemplo, sin `WEB_URL` y con todo correcto; en desarrollo con el valor de ejemplo. | Error "no puede usar el valor de ejemplo"; error "falta WEB_URL"; acepta; acepta. | ✅ Aprobado (1/1) |
 | TU-52 | `origenesCors` sin valor y con dos URLs (espacios y `/` final). | `http://localhost:3000`; las dos URLs limpias. | ✅ Aprobado (1/1) |
 | TU-53 | `trustProxy` sin valor, `true`, `false` y `2`. | `loopback`, `true`, `false` y `2`. | ✅ Aprobado (1/1) |
+
+### Épica 5: health y registro de errores
+
+Archivos: [health.service.spec.ts](../apps/api/src/health.service.spec.ts), [http-exception.filter.spec.ts](../apps/api/src/common/http-exception.filter.spec.ts). En el entorno público se verificó `GET /api/health` y el proxy de Vercel.
+
+| ID | Pasos | Resultado esperado | Resultado obtenido |
+|---|---|---|---|
+| TU-54 | `HealthService.check` con `$queryRaw` OK. | `status: ok`, `database: up`. | ✅ Aprobado (1/1) |
+| TU-55 | `HealthService.check` con `$queryRaw` que falla. | `status: degraded`, `database: down`. | ✅ Aprobado (1/1) |
+| TU-56 | Filtro ante `HttpException` 404. | JSON 404; **no** llama a `Logger.error`. | ✅ Aprobado (1/1) |
+| TU-57 | Filtro ante `Error` no controlado. | JSON 500 y `Logger.error` con la ruta. | ✅ Aprobado (1/1) |
 
 ## 3. Pruebas de la interfaz web
 

@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
+import { HttpExceptionFilter } from './common/http-exception.filter';
 
 /**
  * Orígenes permitidos por CORS. WEB_URL acepta varios separados por coma
@@ -54,4 +55,5 @@ export function configureApp(app: INestApplication): void {
       transform: true,
     }),
   );
+  app.useGlobalFilters(new HttpExceptionFilter());
 }

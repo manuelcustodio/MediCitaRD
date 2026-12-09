@@ -27,8 +27,19 @@ Este repositorio contiene:
 - **Épica 2: Gestión Operativa (citas médicas).** Médicos y horarios del centro; búsqueda por especialidad; agendar en turnos libres; consultar, actualizar, reprogramar, confirmar, cerrar y cancelar citas con reglas de negocio (R1 a R10); filtros por estado, fecha y responsable; historial de cambios, y reporte de operaciones con descarga CSV.
 - **Épica 3: Gestión Logística (inventario).** Insumos con lotes y vencimientos, y equipos con estado; entradas, salidas (FEFO), ajustes, asignaciones y devoluciones con reglas de negocio (L1 a L10); consumo de insumos en las citas atendidas; alertas de bajo stock y vencimiento; historial de movimientos inmutable, y reportes de existencias y de movimientos con descarga CSV.
 - **Épica 4: Gestión de Negocios (software y licencias).** Catálogo de software por centro; licencias con asientos y vigencia; asignación a médicos, equipos o áreas; alertas de vencimiento y sin asientos; liberaciones con historial, y reportes de uso/vigencia con CSV.
+- **Épica 5: Gestión Cloud Services.** Entorno de prueba público (Vercel + Render + Neon), configuración por variables de entorno, health/readiness con comprobación de base de datos y registro básico de errores 5xx.
 
 El módulo de pagos sigue como pantalla provisional.
+
+## Entorno de prueba público
+
+| Pieza | URL |
+|---|---|
+| Web | <https://medi-cita-rd.vercel.app> |
+| API | <https://medicita-api.onrender.com/api> |
+| Salud | <https://medicita-api.onrender.com/api/health> |
+
+Guía paso a paso: [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
 
 ## Pantallas
 
@@ -190,7 +201,7 @@ npm test
 
 - En producción la API se niega a arrancar con los secretos de ejemplo o sin `WEB_URL`, y la cookie de sesión es `Secure`.
 
-**Fuera del alcance:** pagos en línea, órdenes de compra y traslados entre centros, notificaciones, bloqueo por intentos fallidos, verificación de correo, recuperación de contraseña, MFA, revocación de tokens en el servidor y despliegue público.
+**Fuera del alcance:** pagos en línea, órdenes de compra y traslados entre centros, notificaciones, bloqueo por intentos fallidos, verificación de correo, recuperación de contraseña, MFA, revocación de tokens en el servidor, APM/Sentry y multi-región.
 
 ## Estructura
 

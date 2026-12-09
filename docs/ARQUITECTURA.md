@@ -107,7 +107,8 @@ Prefijo: `http://localhost:4000/api` (o `/api` desde la web mediante el proxy).
 
 | Método | Ruta | Acceso | Descripción | Respuestas |
 |---|---|---|---|---|
-| GET | `/health` | Público | Estado de la API. | 200 |
+| GET | `/health` | Público | Estado de la API y de la BD (`database: up\|down`). | 200 |
+| GET | `/health/ready` | Público | Readiness: 200 solo si la BD responde. | 200 / 503 |
 | POST | `/auth/register` | Público | `{fullName, email, password, role: PACIENTE \| CENTRO_MEDICO}`. Crea la cuenta e inicia sesión. | 201, 400, 409 |
 | POST | `/auth/login` | Público | `{email, password}`. Emite la cookie `medicita_token`. | 200, 400, 401, 403 (desactivado) |
 | POST | `/auth/logout` | Público* | Borra la cookie; audita si el token es válido. | 200 |
