@@ -28,7 +28,7 @@ export async function createTestApp(): Promise<TestContext> {
 
 export async function resetDatabase(prisma: PrismaService) {
   await prisma.$executeRawUnsafe(
-    'TRUNCATE TABLE "Movimiento", "Lote", "Recurso", "CitaHistorial", "Cita", "Medico", "AuditLog", "User" RESTART IDENTITY CASCADE',
+    'TRUNCATE TABLE "AsignacionLicencia", "Licencia", "Software", "Movimiento", "Lote", "Recurso", "CitaHistorial", "Cita", "Medico", "AuditLog", "User" RESTART IDENTITY CASCADE',
   );
 }
 

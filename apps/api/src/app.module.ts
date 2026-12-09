@@ -6,6 +6,7 @@ import { CitasModule } from './citas/citas.module';
 import { validateEnv } from './config/env.validation';
 import { HealthController } from './health.controller';
 import { InventarioModule } from './inventario/inventario.module';
+import { LicenciasModule } from './licencias/licencias.module';
 import { MedicosModule } from './medicos/medicos.module';
 import { ModulesController } from './modules/modules.controller';
 import { PrismaModule } from './prisma/prisma.module';
@@ -23,6 +24,7 @@ import { UsersModule } from './users/users.module';
     CitasModule,
     ReportesModule,
     InventarioModule,
+    LicenciasModule,
   ],
   controllers: [HealthController, ModulesController],
 })

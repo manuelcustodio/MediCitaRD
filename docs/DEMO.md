@@ -3,6 +3,7 @@
 - [Épica 1: Gestión de usuarios y accesos](#épica-1-gestión-de-usuarios-y-accesos-8-a-10-minutos) (8 a 10 minutos)
 - [Épica 2: Gestión Operativa (citas)](#épica-2-gestión-operativa-citas-10-a-12-minutos) (10 a 12 minutos)
 - [Épica 3: Gestión Logística (inventario)](#épica-3-gestión-logística-inventario-10-a-12-minutos) (10 a 12 minutos)
+- [Épica 4: Gestión de Negocios (licencias)](#épica-4-gestión-de-negocios-licencias-8-a-10-minutos) (8 a 10 minutos)
 
 # Épica 1: Gestión de usuarios y accesos (8 a 10 minutos)
 
@@ -369,3 +370,30 @@ Resultado esperado: **230 pruebas aprobadas** (142 unitarias + 88 e2e). Las 179 
 | [npm-test.txt](evidencias/npm-test.txt) | Salida completa de `npm test` (230 pruebas). |
 
 > Nunca mostrar ni capturar el archivo `.env`, cookies ni tokens.
+
+---
+
+# Épica 4: Gestión de Negocios (licencias) (8 a 10 minutos)
+
+La “gestión de negocios” de MediCita RD en esta épica es el **control de software y licencias** del centro: registrar productos, licencias con asientos y vigencia, asignarlas a médicos/equipos/áreas, vigilar vencimientos y reportar uso.
+
+## Antes de empezar
+
+```bash
+npm run db:up
+npm run db:migrate
+npm run db:seed
+npm run dev
+```
+
+Credenciales: `centro@medicita.local` / `Demo12345!` y `admin@medicita.local` / `Admin1234!`.
+
+## Guion
+
+1. **Registrar software** (centro → Licencias → Software → + Software): p. ej. “Visor PACS Demo”.
+2. **Registrar licencia** (+ Licencia): asientos, fechas, tipo Usuario/Equipo/Área.
+3. **Asignar** a un médico o a un área; mostrar asientos usados.
+4. **Filtro “Próximas a vencer”** y tarjeta de alertas del seed.
+5. **Liberar** una asignación y ver que se libera el asiento.
+6. **Reportes**: valor DOP, listas de próximas/vencidas, Descargar CSV.
+7. **Admin → Licencias**: vista global de solo lectura; centro 2 no ve licencias ajenas (403).

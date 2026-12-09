@@ -26,8 +26,14 @@ export class ModulesController {
     return {
       modulo: 'Centro médico',
       usuario: user.fullName,
-      secciones: ['Agenda del centro', 'Médicos y horarios'],
-      estado: 'En construcción: disponible en próximas épicas.',
+      secciones: [
+        'Agenda del centro',
+        'Médicos y horarios',
+        'Inventario',
+        'Licencias',
+        'Reportes',
+      ],
+      estado: 'Módulos operativos del centro médico.',
     };
   }
 }

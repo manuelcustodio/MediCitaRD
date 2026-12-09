@@ -23,7 +23,8 @@ export type NavIcon =
   | "users"
   | "scroll-text"
   | "clipboard"
-  | "chart";
+  | "chart"
+  | "key";
 
 export interface NavItem {
   href: string;
@@ -41,11 +42,13 @@ export const NAV_BY_ROLE: Record<Role, NavItem[]> = {
   CENTRO_MEDICO: [
     { href: "/centro/agenda", label: "Agenda del centro", icon: "calendar-clock" },
     { href: "/centro/medicos", label: "Médicos y horarios", icon: "stethoscope" },
+    { href: "/centro/licencias", label: "Licencias", icon: "key" },
     { href: "/centro/reportes", label: "Reportes", icon: "chart" },
   ],
   ADMIN: [
     { href: "/admin/usuarios", label: "Usuarios y roles", icon: "users" },
     { href: "/admin/operaciones", label: "Operaciones", icon: "clipboard" },
+    { href: "/admin/licencias", label: "Licencias", icon: "key" },
     { href: "/admin/reportes", label: "Reportes", icon: "chart" },
     { href: "/admin/auditoria", label: "Auditoría", icon: "scroll-text" },
   ],

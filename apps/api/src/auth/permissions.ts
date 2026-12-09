@@ -18,6 +18,7 @@ export const ROLE_PERMISSIONS: Record<Role, string[]> = {
     'medicos:gestionar',
     'reportes:ver',
     'inventario:gestionar',
+    'licencias:gestionar',
   ],
   ADMIN: [
     'usuarios:gestionar',
@@ -25,6 +26,7 @@ export const ROLE_PERMISSIONS: Record<Role, string[]> = {
     'operaciones:ver',
     'reportes:ver',
     'inventario:ver',
+    'licencias:ver',
   ],
 };
 

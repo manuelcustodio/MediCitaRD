@@ -6,6 +6,7 @@ import {
   CalendarClock,
   ClipboardList,
   CreditCard,
+  KeyRound,
   Menu,
   ScrollText,
   Search,
@@ -40,6 +41,7 @@ const ICONS: Record<NavIcon, LucideIcon> = {
   "scroll-text": ScrollText,
   clipboard: ClipboardList,
   chart: BarChart3,
+  key: KeyRound,
 };
 
 interface ShellUser {

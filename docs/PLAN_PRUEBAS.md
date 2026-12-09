@@ -5,6 +5,7 @@
 - **Épica 1:** autenticación (registro, login y logout), autorización por rol (API y web), gestión de usuarios (cambio de rol, activación y desactivación) y auditoría.
 - **Épica 2:** médicos y horarios; el ciclo de vida de la cita (crear, consultar, actualizar, reprogramar, confirmar, cerrar y cancelar); las reglas de negocio R1 a R10; los filtros por estado, fecha y responsable; el historial de cambios y el reporte de operaciones (JSON y CSV).
 - **Épica 3:** recursos del inventario (insumos con lotes y equipos); entradas, salidas, ajustes, asignaciones, devoluciones y consumo en citas; las reglas L1 a L10 (FEFO, alertas y concurrencia); la disponibilidad, el historial de movimientos y los reportes de existencias y movimientos (JSON y CSV).
+- **Épica 4:** software y licencias; asignación a médicos/equipos/áreas; reglas N1–N10; vigencia, asientos y reportes de uso/vencimiento (JSON y CSV).
 
 Las historias, los criterios y las reglas están en [HISTORIAS_Y_CRITERIOS.md](HISTORIAS_Y_CRITERIOS.md).
 

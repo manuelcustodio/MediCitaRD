@@ -26,6 +26,7 @@ Este repositorio contiene:
 - **Épica 1: Gestión de Usuarios y Accesos.** Registro, inicio y cierre de sesión, asignación de roles, restricción por perfil, activación y desactivación de cuentas, y auditoría de las operaciones.
 - **Épica 2: Gestión Operativa (citas médicas).** Médicos y horarios del centro; búsqueda por especialidad; agendar en turnos libres; consultar, actualizar, reprogramar, confirmar, cerrar y cancelar citas con reglas de negocio (R1 a R10); filtros por estado, fecha y responsable; historial de cambios, y reporte de operaciones con descarga CSV.
 - **Épica 3: Gestión Logística (inventario).** Insumos con lotes y vencimientos, y equipos con estado; entradas, salidas (FEFO), ajustes, asignaciones y devoluciones con reglas de negocio (L1 a L10); consumo de insumos en las citas atendidas; alertas de bajo stock y vencimiento; historial de movimientos inmutable, y reportes de existencias y de movimientos con descarga CSV.
+- **Épica 4: Gestión de Negocios (software y licencias).** Catálogo de software por centro; licencias con asientos y vigencia; asignación a médicos, equipos o áreas; alertas de vencimiento y sin asientos; liberaciones con historial, y reportes de uso/vigencia con CSV.
 
 El módulo de pagos sigue como pantalla provisional.
 
@@ -34,8 +35,8 @@ El módulo de pagos sigue como pantalla provisional.
 | Rol | Pantallas |
 |---|---|
 | Paciente | **Mis citas** (Próximas e Historial) → detalle con historial, reprogramar, editar y cancelar · **Buscar médico** (por especialidad) → perfil → fecha y hora libres → confirmación con resumen y costo · Pagos (provisional) |
-| Centro médico | **Agenda del centro** (filtros por estado, fechas y médico) → detalle con confirmar, reprogramar, cerrar, cancelar y línea de tiempo · **Médicos y horarios** (agregar, editar, activar y desactivar) · **Inventario**: Recursos (alertas e insignias) → detalle con disponibilidad, Entrada, Salida, Ajuste, Asignar o Devolver e historial; Movimientos; Reportes de existencias y movimientos · **Reportes** (solo su centro) · En una cita atendida: **Registrar insumos usados** |
-| Administrador | **Usuarios y roles** · **Operaciones** (todas las citas con filtros por estado, fecha, centro y médico) · **Reportes** (tarjetas, gráficos, tabla por médico, CSV y vista imprimible) · **Inventario** (recursos, movimientos y reportes logísticos de todos los centros, solo lectura) · **Auditoría** |
+| Centro médico | **Agenda del centro** (filtros por estado, fechas y médico) → detalle con confirmar, reprogramar, cerrar, cancelar y línea de tiempo · **Médicos y horarios** (agregar, editar, activar y desactivar) · **Inventario**: Recursos (alertas e insignias) → detalle con disponibilidad, Entrada, Salida, Ajuste, Asignar o Devolver e historial; Movimientos; Reportes de existencias y movimientos · **Licencias**: software, licencias, asignaciones a médicos/equipos/áreas y reportes de vigencia · **Reportes** (solo su centro) · En una cita atendida: **Registrar insumos usados** |
+| Administrador | **Usuarios y roles** · **Operaciones** (todas las citas con filtros por estado, fecha, centro y médico) · **Reportes** (tarjetas, gráficos, tabla por médico, CSV y vista imprimible) · **Inventario** (recursos, movimientos y reportes logísticos de todos los centros, solo lectura) · **Licencias** (consulta global de software/vigencia, solo lectura) · **Auditoría** |
 
 El guion de la demo de cada épica está en [docs/DEMO.md](docs/DEMO.md).
 

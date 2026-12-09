@@ -1,8 +1,9 @@
-# Historias de usuario y criterios de aceptación: Épicas 1, 2 y 3
+# Historias de usuario y criterios de aceptación: Épicas 1, 2, 3 y 4
 
 - [Épica 1: Configuración, gestión de usuarios y accesos](#épica-1-configuración-gestión-de-usuarios-y-accesos) (HU-01 a HU-08)
 - [Épica 2: Gestión Operativa (citas médicas)](#épica-2-gestión-operativa-citas-médicas) (HU-09 a HU-15)
 - [Épica 3: Gestión Logística (inventario)](#épica-3-gestión-logística-inventario) (HU-16 a HU-21)
+- [Épica 4: Gestión de Negocios (software y licencias)](#épica-4-gestión-de-negocios-software-y-licencias) (HU-22 a HU-26)
 
 ## Épica 1: Configuración, gestión de usuarios y accesos
 
@@ -393,6 +394,48 @@ Una historia se considera terminada cuando:
 - la documentación y la evidencia están actualizadas.
 
 ## Fuera del alcance
+
+## Épica 4: Gestión de Negocios (software y licencias)
+
+> Como **centro médico**, necesito registrar el software y sus licencias, asignarlas a médicos, equipos o áreas y vigilar su vencimiento para no operar con herramientas sin cobertura.
+
+**Objetivo de negocio:** controlar el ciclo de vida de las licencias (registro, asignación, liberación, vigencia y reportes de uso).
+
+| ID | Historia | Prioridad | Estado | Pruebas |
+|---|---|---|---|---|
+| HU-22 | Registrar y consultar software | Alta | ✅ Terminada | TC-L01, unitarias N* |
+| HU-23 | Registrar licencias con asientos y vigencia | Alta | ✅ Terminada | TC-L01, TC-L03 |
+| HU-24 | Asignar y liberar licencias (usuario/equipo/área) | Alta | ✅ Terminada | TC-L02 |
+| HU-25 | Monitorear vigencia y disponibilidad de asientos | Alta | ✅ Terminada | TC-L02, reglas N3/N4/N9 |
+| HU-26 | Reportes de uso y vencimiento (JSON/CSV) | Media | ✅ Terminada | TC-L02 |
+
+### Reglas de negocio N1–N10
+
+| Regla | Descripción | HTTP |
+|---|---|---|
+| N1 | Asientos totales enteros ≥ 1 | 400 |
+| N2 | Vencimiento > inicio | 400 |
+| N3 | No asignar si software/licencia inactiva o vencida | 409 |
+| N4 | No asignar sin asientos libres | 409 |
+| N5 | Destino compatible con tipo de asiento | 400 |
+| N6 | Médico activo del centro; equipo EQUIPO del centro y no en baja | 400 |
+| N7 | No duplicar destino activo en la misma licencia | 409 |
+| N8 | Solo se libera una asignación activa | 409 |
+| N9 | Alertas: próxima a vencer (≤30 días), vencida, sin asientos | — |
+| N10 | Asignación concurrente con `SELECT … FOR UPDATE` + tope de asientos | 409 |
+
+### Criterios (resumen)
+
+| ID | Criterio |
+|---|---|
+| CA-22.1 | El centro registra software (`SOF-…`) con nombre, proveedor y categoría; duplicado en el mismo centro → 409. |
+| CA-22.2 | Admin consulta todos los centros; paciente → 403; software ajeno → 403. |
+| CA-23.1 | Licencia (`LIC-…`) con asientos, fechas y costo; fechas inválidas → 400. |
+| CA-24.1 | Asignar a médico, equipo o área (`ASG-…`); libera asiento al liberar. |
+| CA-25.1 | Listado con estados Vigente / Próxima a vencer / Vencida / Sin asientos. |
+| CA-26.1 | Reporte con valor DOP, uso de asientos, listas de próximas/vencidas y CSV. |
+
+**Épica 4 (fuera de alcance):** renovación automática, pagos a proveedores de software, integración con Active Directory, notificaciones push de vencimiento.
 
 **Épica 3:** órdenes de compra y proveedores, traslados entre centros, códigos de barras, inventarios físicos programados, reservas de equipos a futuro y notificaciones automáticas de alertas.
 

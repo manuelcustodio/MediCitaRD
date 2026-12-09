@@ -1,6 +1,7 @@
 // Modelo de datos de MediCita RD
 // Épica 1: usuarios, roles y auditoría · Épica 2: médicos, citas e historial
 // Épica 3: inventario (recursos, lotes y movimientos)
+// Épica 4: gestión de negocios (software y licencias)
 
 generator client {
   provider = "prisma-client-js"
@@ -38,6 +39,12 @@ model User {
   recursos           Recurso[]    @relation("CentroRecursos")
   movimientosCentro  Movimiento[] @relation("CentroMovimientos")
   movimientosUsuario Movimiento[] @relation("UsuarioMovimientos")
+
+  // Épica 4
+  softwares              Software[]           @relation("CentroSoftwares")
+  licencias              Licencia[]           @relation("CentroLicencias")
+  asignacionesLicencia   AsignacionLicencia[] @relation("CentroAsignacionesLicencia")
+  asignacionesRegistradas AsignacionLicencia[] @relation("UsuarioAsignacionesLicencia")
 
   @@index([role])
 }
@@ -103,6 +110,9 @@ model Medico {
   // Épica 3
   equiposAsignados Recurso[]    @relation("EquiposAsignados")
   movimientos      Movimiento[] @relation("MovimientosMedico")
+
+  // Épica 4
+  licenciasAsignadas AsignacionLicencia[] @relation("LicenciasMedico")
 
   @@index([centroId])
   @@index([especialidad])
@@ -222,6 +232,8 @@ model Recurso {
   updatedAt           DateTime         @updatedAt
   lotes               Lote[]
   movimientos         Movimiento[]
+  // Épica 4: licencias asignadas a este equipo
+  licenciasAsignadas  AsignacionLicencia[] @relation("LicenciasEquipo")
 
   @@unique([centroId, nombre])
   @@index([centroId])
@@ -282,4 +294,106 @@ model Movimiento {
   @@index([tipo])
   @@index([medicoId])
   @@index([citaId])
+}
+
+// ─── Épica 4: Gestión de Negocios (software y licencias) ─────────────
+
+enum CategoriaSoftware {
+  CLINICO
+  ADMINISTRATIVO
+  IMAGEN
+  LABORATORIO
+  OTRO
+}
+
+enum TipoAsientoLicencia {
+  USUARIO
+  EQUIPO
+  AREA
+  CONCURRENTE
+}
+
+enum TipoDestinoLicencia {
+  USUARIO
+  EQUIPO
+  AREA
+}
+
+/// Software registrado por un centro (catálogo de productos con licencia).
+model Software {
+  id          String            @id @default(uuid())
+  centroId    String
+  centro      User              @relation("CentroSoftwares", fields: [centroId], references: [id], onDelete: Restrict)
+  /// SOF-0001…
+  codigo      String            @unique @default(dbgenerated("('SOF-'::text || lpad((nextval('\"Software_codigo_seq\"'::regclass))::text, 4, '0'::text))")) @db.VarChar(20)
+  nombre      String            @db.VarChar(120)
+  proveedor   String            @db.VarChar(120)
+  categoria   CategoriaSoftware
+  descripcion String?           @db.VarChar(500)
+  activo      Boolean           @default(true)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  licencias   Licencia[]
+
+  @@unique([centroId, nombre])
+  @@index([centroId])
+  @@index([categoria])
+}
+
+/// Licencia de un software: asientos, vigencia y costo.
+model Licencia {
+  id               String              @id @default(uuid())
+  softwareId       String
+  software         Software            @relation(fields: [softwareId], references: [id], onDelete: Restrict)
+  centroId         String
+  centro           User                @relation("CentroLicencias", fields: [centroId], references: [id], onDelete: Restrict)
+  /// LIC-0001…
+  codigo           String              @unique @default(dbgenerated("('LIC-'::text || lpad((nextval('\"Licencia_codigo_seq\"'::regclass))::text, 4, '0'::text))")) @db.VarChar(20)
+  /// Clave o contrato (opcional, visible al centro)
+  clave            String?             @db.VarChar(120)
+  tipoAsiento      TipoAsientoLicencia
+  asientosTotales  Int
+  asientosUsados   Int                 @default(0)
+  fechaInicio      DateTime            @db.Date
+  fechaVencimiento DateTime            @db.Date
+  costo            Decimal             @db.Decimal(12, 2)
+  notas            String?             @db.VarChar(500)
+  activo           Boolean             @default(true)
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+  asignaciones     AsignacionLicencia[]
+
+  @@index([centroId])
+  @@index([softwareId])
+  @@index([fechaVencimiento])
+}
+
+/// Asignación de un asiento de licencia a médico, equipo o área.
+/// Inmutable al liberar: se marca activa=false con fechaLiberacion.
+model AsignacionLicencia {
+  id              String               @id @default(uuid())
+  /// ASG-0001…
+  codigo          String               @unique @default(dbgenerated("('ASG-'::text || lpad((nextval('\"AsignacionLicencia_codigo_seq\"'::regclass))::text, 4, '0'::text))")) @db.VarChar(20)
+  licenciaId      String
+  licencia        Licencia             @relation(fields: [licenciaId], references: [id], onDelete: Restrict)
+  centroId        String
+  centro          User                 @relation("CentroAsignacionesLicencia", fields: [centroId], references: [id], onDelete: Restrict)
+  usuarioId       String
+  usuario         User                 @relation("UsuarioAsignacionesLicencia", fields: [usuarioId], references: [id], onDelete: Restrict)
+  tipoDestino     TipoDestinoLicencia
+  medicoId        String?
+  medico          Medico?              @relation("LicenciasMedico", fields: [medicoId], references: [id], onDelete: SetNull)
+  equipoId        String?
+  equipo          Recurso?             @relation("LicenciasEquipo", fields: [equipoId], references: [id], onDelete: SetNull)
+  area            String?              @db.VarChar(120)
+  fechaAsignacion DateTime             @default(now())
+  fechaLiberacion DateTime?
+  activa          Boolean              @default(true)
+  motivo          String               @db.VarChar(500)
+  createdAt       DateTime             @default(now())
+
+  @@index([licenciaId, activa])
+  @@index([centroId, createdAt])
+  @@index([medicoId])
+  @@index([equipoId])
 }
