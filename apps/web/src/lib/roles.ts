@@ -10,8 +10,8 @@ export const ROLE_LABELS: Record<Role, string> = {
 /** Página de inicio de cada rol después de iniciar sesión. */
 export const ROLE_HOME: Record<Role, string> = {
   PACIENTE: "/paciente/citas",
-  CENTRO_MEDICO: "/centro/agenda",
-  ADMIN: "/admin/usuarios",
+  CENTRO_MEDICO: "/centro/reportes",
+  ADMIN: "/admin/reportes",
 };
 
 export type NavIcon =
@@ -40,16 +40,16 @@ export const NAV_BY_ROLE: Record<Role, NavItem[]> = {
     { href: "/paciente/pagos", label: "Pagos", icon: "credit-card" },
   ],
   CENTRO_MEDICO: [
+    { href: "/centro/reportes", label: "Métricas", icon: "chart" },
     { href: "/centro/agenda", label: "Agenda del centro", icon: "calendar-clock" },
     { href: "/centro/medicos", label: "Médicos y horarios", icon: "stethoscope" },
     { href: "/centro/licencias", label: "Licencias", icon: "key" },
-    { href: "/centro/reportes", label: "Reportes", icon: "chart" },
   ],
   ADMIN: [
+    { href: "/admin/reportes", label: "Métricas", icon: "chart" },
     { href: "/admin/usuarios", label: "Usuarios y roles", icon: "users" },
     { href: "/admin/operaciones", label: "Operaciones", icon: "clipboard" },
     { href: "/admin/licencias", label: "Licencias", icon: "key" },
-    { href: "/admin/reportes", label: "Reportes", icon: "chart" },
     { href: "/admin/auditoria", label: "Auditoría", icon: "scroll-text" },
   ],
 };

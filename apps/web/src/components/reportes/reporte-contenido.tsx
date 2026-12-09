@@ -1,4 +1,4 @@
-import { Ban, CalendarRange, CheckCircle2, Wallet } from "lucide-react";
+import { Ban, CalendarClock, CalendarRange, CheckCircle2, Wallet } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { ESTADO_INFO, ESTADOS, formatDia, formatDop, formatPct, type Reporte } from "@/lib/citas";
 import { cn } from "@/lib/utils";
@@ -6,14 +6,23 @@ import { cn } from "@/lib/utils";
 /** Contenido del reporte (tarjetas, gráficos y tabla); se usa en pantalla y en la vista imprimible. */
 export function ReporteContenido({ reporte }: { reporte: Reporte }) {
   const r = reporte;
+  const pendientes = r.porEstado.PENDIENTE + r.porEstado.CONFIRMADA;
+  const ocupacion =
+    r.total === 0 ? null : Math.round((pendientes / r.total) * 10_000) / 10_000;
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
         <Tarjeta
           icon={CalendarRange}
           label="Total de citas"
           valor={String(r.total)}
           sub="En el período seleccionado"
+        />
+        <Tarjeta
+          icon={CalendarClock}
+          label="En agenda"
+          valor={String(pendientes)}
+          sub={`${r.porEstado.PENDIENTE} pendientes · ${r.porEstado.CONFIRMADA} confirmadas`}
         />
         <Tarjeta
           icon={CheckCircle2}
@@ -32,6 +41,12 @@ export function ReporteContenido({ reporte }: { reporte: Reporte }) {
           label="Ingresos"
           valor={formatDop(r.ingresos)}
           sub="Citas atendidas"
+        />
+        <Tarjeta
+          icon={CalendarRange}
+          label="Carga activa"
+          valor={formatPct(ocupacion)}
+          sub="Pendientes + confirmadas / total"
         />
       </div>
 

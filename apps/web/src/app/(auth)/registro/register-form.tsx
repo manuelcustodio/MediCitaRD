@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { api, ApiError } from "@/lib/api-client";
 import { isStrongPassword, PASSWORD_RULES } from "@/lib/password-policy";
-import { ROLE_HOME, type Role } from "@/lib/roles";
+import { ROLE_HOME, safeNextPath, type Role } from "@/lib/roles";
 import { cn } from "@/lib/utils";
 
 /** Solo estos perfiles se pueden elegir; Administrador no aparece. */
@@ -32,7 +32,7 @@ const ACCOUNT_TYPES = [
 type AccountType = (typeof ACCOUNT_TYPES)[number]["value"];
 type Errors = Partial<Record<"fullName" | "email" | "password" | "confirm", string>>;
 
-export function RegisterForm() {
+export function RegisterForm({ next }: { next?: string }) {
   const [role, setRole] = useState<AccountType>("PACIENTE");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<Errors>({});
@@ -70,7 +70,9 @@ export function RegisterForm() {
           role,
         }),
       });
-      window.location.href = ROLE_HOME[user.role];
+      const destino =
+        user.role === "PACIENTE" ? (safeNextPath(next) ?? ROLE_HOME.PACIENTE) : ROLE_HOME[user.role];
+      window.location.href = destino;
     } catch (err) {
       setServerError(
         err instanceof ApiError ? err.message : "No se pudo conectar con el servidor.",

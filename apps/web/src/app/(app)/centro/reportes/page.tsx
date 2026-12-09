@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/page-header";
 import { ReporteView } from "@/components/reportes/reporte-view";
 
-export const metadata: Metadata = { title: "Reportes" };
+export const metadata: Metadata = { title: "Métricas del centro" };
 
 export default function ReportesCentroPage() {
   return (
     <>
       <PageHeader
-        title="Reportes"
-        description="Totales, tasas e ingresos de las citas de tu centro."
+        title="Panel de métricas"
+        description="Visión del negocio: citas, asistencia, cancelaciones, pendientes e ingresos DOP."
       />
       <ReporteView admin={false} basePath="/centro/reportes" />
     </>

@@ -119,6 +119,31 @@ export class MedicosService {
     return rows.map((r) => r.especialidad);
   }
 
+  /** Catálogo público: solo médicos activos (sin sesión). */
+  async listPublico(query: ListMedicosQueryDto) {
+    return this.list(
+      { id: 'publico', email: '', fullName: '', role: Role.PACIENTE },
+      query,
+    );
+  }
+
+  async especialidadesPublico() {
+    return this.especialidades({
+      id: 'publico',
+      email: '',
+      fullName: '',
+      role: Role.PACIENTE,
+    });
+  }
+
+  async getPublico(id: string) {
+    const medico = await this.findOrFail(id);
+    if (!medico.activo) {
+      throw new NotFoundException('Médico no encontrado o no disponible.');
+    }
+    return medicoPublico(medico);
+  }
+
   async get(actor: AuthUser, id: string, ip: string | null) {
     const medico = await this.findOrFail(id);
     if (actor.role === Role.CENTRO_MEDICO && medico.centroId !== actor.id) {

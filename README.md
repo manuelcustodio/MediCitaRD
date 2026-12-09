@@ -45,9 +45,10 @@ Guía paso a paso: [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
 
 | Rol | Pantallas |
 |---|---|
-| Paciente | **Mis citas** (Próximas e Historial) → detalle con historial, reprogramar, editar y cancelar · **Buscar médico** (por especialidad) → perfil → fecha y hora libres → confirmación con resumen y costo · Pagos (provisional) |
-| Centro médico | **Agenda del centro** (filtros por estado, fechas y médico) → detalle con confirmar, reprogramar, cerrar, cancelar y línea de tiempo · **Médicos y horarios** (agregar, editar, activar y desactivar) · **Inventario**: Recursos (alertas e insignias) → detalle con disponibilidad, Entrada, Salida, Ajuste, Asignar o Devolver e historial; Movimientos; Reportes de existencias y movimientos · **Licencias**: software, licencias, asignaciones a médicos/equipos/áreas y reportes de vigencia · **Reportes** (solo su centro) · En una cita atendida: **Registrar insumos usados** |
-| Administrador | **Usuarios y roles** · **Operaciones** (todas las citas con filtros por estado, fecha, centro y médico) · **Reportes** (tarjetas, gráficos, tabla por médico, CSV y vista imprimible) · **Inventario** (recursos, movimientos y reportes logísticos de todos los centros, solo lectura) · **Licencias** (consulta global de software/vigencia, solo lectura) · **Auditoría** |
+| Público (sin sesión) | **Landing** con propuesta de valor · **Directorio de médicos** (`/medicos`) → perfil → CTA Agendar |
+| Paciente | **Mis citas** → detalle con **comprobante PDF/WhatsApp**, reprogramar, editar y cancelar · **Buscar médico** → agendar · Pagos (provisional) |
+| Centro médico | **Métricas** (panel de negocio) · **Agenda** · **Médicos y horarios** · **Inventario** · **Licencias** · comprobante de cita |
+| Administrador | **Métricas** globales · **Usuarios y roles** · **Operaciones** · **Licencias** · **Auditoría** |
 
 El guion de la demo de cada épica está en [docs/DEMO.md](docs/DEMO.md).
 

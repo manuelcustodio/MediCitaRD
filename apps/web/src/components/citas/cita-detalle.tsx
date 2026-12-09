@@ -6,8 +6,10 @@ import {
   CalendarX,
   CheckCircle2,
   Clock,
+  FileText,
   History,
   Loader2,
+  MessageCircle,
   Pencil,
   Repeat,
   Stethoscope,
@@ -54,6 +56,7 @@ import {
 } from "@/lib/citas";
 import type { Role } from "@/lib/roles";
 import { cn } from "@/lib/utils";
+import { urlWhatsAppComprobante } from "@/lib/comprobante";
 import { ErrorBox } from "./error-box";
 import { EstadoBadge } from "./estado-badge";
 import { HistorialTimeline } from "./historial-timeline";
@@ -95,6 +98,11 @@ export function CitaDetalle({
   const esPaciente = role === "PACIENTE";
   const puedeGestionar = (esCentro || esPaciente) && !cerrada;
   const yaPaso = horasParaCita(cita.fechaHora) <= 0;
+  const comprobanteHref = esCentro
+    ? `/centro/agenda/${cita.id}/comprobante`
+    : esPaciente
+      ? `/paciente/citas/${cita.id}/comprobante`
+      : `/admin/operaciones/${cita.id}`;
 
   return (
     <div className="space-y-6">
@@ -178,65 +186,81 @@ export function CitaDetalle({
 
         <Card className="h-fit gap-3 rounded-2xl border-none p-5 shadow-sm">
           <h2 className="font-semibold text-brand-dark">Acciones</h2>
-          {role === "ADMIN" ? (
-            <p className="text-sm text-muted-foreground">
-              Vista de consulta. Las acciones las realizan el paciente y el centro médico.
-            </p>
-          ) : !puedeGestionar ? (
-            <p className="text-sm text-muted-foreground">
-              Esta cita está cerrada y ya no se puede modificar.
-            </p>
-          ) : (
-            <div className="grid gap-2">
-              {esCentro && cita.estado === "PENDIENTE" && (
+          <div className="grid gap-2">
+            {(esPaciente || esCentro) && (
+              <>
+                <Button asChild variant="outline" className="h-11 justify-start rounded-xl">
+                  <Link href={comprobanteHref}>
+                    <FileText className="size-4" /> Comprobante / PDF
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="h-11 justify-start rounded-xl">
+                  <a href={urlWhatsAppComprobante(cita)} target="_blank" rel="noreferrer">
+                    <MessageCircle className="size-4" /> Enviar por WhatsApp
+                  </a>
+                </Button>
+              </>
+            )}
+            {role === "ADMIN" ? (
+              <p className="text-sm text-muted-foreground">
+                Vista de consulta. Las acciones las realizan el paciente y el centro médico.
+              </p>
+            ) : !puedeGestionar ? (
+              <p className="text-sm text-muted-foreground">
+                Esta cita está cerrada y ya no se puede modificar.
+              </p>
+            ) : (
+              <>
+                {esCentro && cita.estado === "PENDIENTE" && (
+                  <Button
+                    onClick={() => setAccion("confirmar")}
+                    className="h-11 justify-start rounded-xl"
+                  >
+                    <CalendarCheck className="size-4" /> Confirmar cita
+                  </Button>
+                )}
+                {esCentro && cita.estado === "CONFIRMADA" && (
+                  <Button
+                    onClick={() => setAccion("cerrar")}
+                    className="h-11 justify-start rounded-xl bg-success hover:bg-success/90"
+                  >
+                    <CheckCircle2 className="size-4" /> Cerrar cita
+                  </Button>
+                )}
                 <Button
-                  onClick={() => setAccion("confirmar")}
+                  variant="outline"
+                  onClick={() => setAccion("reprogramar")}
                   className="h-11 justify-start rounded-xl"
                 >
-                  <CalendarCheck className="size-4" /> Confirmar cita
+                  <Repeat className="size-4" /> Reprogramar
                 </Button>
-              )}
-              {esCentro && cita.estado === "CONFIRMADA" && (
                 <Button
-                  onClick={() => setAccion("cerrar")}
-                  className="h-11 justify-start rounded-xl bg-success hover:bg-success/90"
+                  variant="outline"
+                  onClick={() => setAccion("editar")}
+                  className="h-11 justify-start rounded-xl"
                 >
-                  <CheckCircle2 className="size-4" /> Cerrar cita
+                  <Pencil className="size-4" /> Editar motivo o tipo
                 </Button>
-              )}
-              <Button
-                variant="outline"
-                onClick={() => setAccion("reprogramar")}
-                className="h-11 justify-start rounded-xl"
-              >
-                <Repeat className="size-4" /> Reprogramar
-              </Button>
-              <Button
-                variant="outline"
-                onClick={() => setAccion("editar")}
-                className="h-11 justify-start rounded-xl"
-              >
-                <Pencil className="size-4" /> Editar motivo o tipo
-              </Button>
-              <Button
-                variant="outline"
-                onClick={() => setAccion("cancelar")}
-                className="h-11 justify-start rounded-xl text-destructive hover:bg-destructive/10 hover:text-destructive"
-              >
-                <CalendarX className="size-4" /> Cancelar cita
-              </Button>
-              <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
-                {esCentro && cita.estado === "CONFIRMADA" && !yaPaso && (
-                  <li>• La cita se puede cerrar después de su hora.</li>
-                )}
-                {esCentro && cita.estado === "PENDIENTE" && (
-                  <li>• Para cerrarla primero hay que confirmarla.</li>
-                )}
-                {esPaciente && <li>• Puedes cancelar hasta 2 horas antes de la cita.</li>}
-                <li>• Al reprogramar, la cita vuelve a quedar Pendiente.</li>
-              </ul>
-            </div>
-          )}
+                <Button
+                  variant="outline"
+                  onClick={() => setAccion("cancelar")}
+                  className="h-11 justify-start rounded-xl text-destructive hover:bg-destructive/10 hover:text-destructive"
+                >
+                  <CalendarX className="size-4" /> Cancelar cita
+                </Button>
+                <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
+                  {esCentro && cita.estado === "CONFIRMADA" && !yaPaso && (
+                    <li>• La cita se puede cerrar después de su hora.</li>
+                  )}
+                  {esCentro && cita.estado === "PENDIENTE" && (
+                    <li>• Para cerrarla primero hay que confirmarla.</li>
+                  )}
+                  {esPaciente && <li>• Puedes cancelar hasta 2 horas antes de la cita.</li>}
+                  <li>• Al reprogramar, la cita vuelve a quedar Pendiente.</li>
+                </ul>
+              </>
+            )}
+          </div>
         </Card>
       </div>
 

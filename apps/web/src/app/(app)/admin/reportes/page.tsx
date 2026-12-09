@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/page-header";
 import { ReporteView } from "@/components/reportes/reporte-view";
 
-export const metadata: Metadata = { title: "Reportes" };
+export const metadata: Metadata = { title: "Métricas globales" };
 
 export default function ReportesAdminPage() {
   return (
     <>
       <PageHeader
-        title="Reportes"
-        description="Totales, tasas e ingresos de todas las citas de la plataforma."
+        title="Panel de métricas"
+        description="Visión global del negocio: citas, asistencia, cancelaciones, pendientes e ingresos DOP."
       />
       <ReporteView admin basePath="/admin/reportes" />
     </>
