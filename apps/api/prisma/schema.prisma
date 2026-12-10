@@ -2,6 +2,7 @@
 // Épica 1: usuarios, roles y auditoría · Épica 2: médicos, citas e historial
 // Épica 3: inventario (recursos, lotes y movimientos)
 // Épica 4: gestión de negocios (software y licencias)
+// Épica 6: pagos en línea (simulados / sandbox)
 
 generator client {
   provider = "prisma-client-js"
@@ -45,6 +46,10 @@ model User {
   licencias              Licencia[]           @relation("CentroLicencias")
   asignacionesLicencia   AsignacionLicencia[] @relation("CentroAsignacionesLicencia")
   asignacionesRegistradas AsignacionLicencia[] @relation("UsuarioAsignacionesLicencia")
+
+  // Épica 6
+  pagosPaciente Pago[] @relation("PagosPaciente")
+  pagosCentro   Pago[] @relation("PagosCentro")
 
   @@index([role])
 }
@@ -144,6 +149,8 @@ model Cita {
   historial         CitaHistorial[]
   /// Épica 3: insumos consumidos en la cita
   movimientos       Movimiento[]
+  /// Épica 6: pagos asociados a la cita
+  pagos             Pago[]
 
   @@index([estado])
   @@index([fechaHora])
@@ -396,4 +403,46 @@ model AsignacionLicencia {
   @@index([centroId, createdAt])
   @@index([medicoId])
   @@index([equipoId])
+}
+
+// ─── Épica 6: Pagos en línea (sandbox / simulados) ───────────────────
+
+enum EstadoPago {
+  PENDIENTE
+  COMPLETADO
+  FALLIDO
+  REEMBOLSADO
+}
+
+enum MetodoPago {
+  TARJETA_SIMULADA
+  TRANSFERENCIA_SIMULADA
+}
+
+/// Pago de una cita. No hay pasarela real: se simula el gateway en la API.
+model Pago {
+  id                 String     @id @default(uuid())
+  /// PAG-0001…
+  codigo             String     @unique @default(dbgenerated("('PAG-'::text || lpad((nextval('\"Pago_codigo_seq\"'::regclass))::text, 4, '0'::text))")) @db.VarChar(20)
+  citaId             String
+  cita               Cita       @relation(fields: [citaId], references: [id], onDelete: Restrict)
+  pacienteId         String
+  paciente           User       @relation("PagosPaciente", fields: [pacienteId], references: [id], onDelete: Restrict)
+  centroId           String
+  centro             User       @relation("PagosCentro", fields: [centroId], references: [id], onDelete: Restrict)
+  monto              Decimal    @db.Decimal(10, 2)
+  estado             EstadoPago @default(PENDIENTE)
+  metodo             MetodoPago
+  /// Últimos 4 dígitos simulados (sandbox)
+  tarjetaUltimos4    String?    @db.VarChar(4)
+  referenciaGateway  String?    @db.VarChar(80)
+  motivoFallo        String?    @db.VarChar(500)
+  pagadoEn           DateTime?
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  @@index([pacienteId, createdAt])
+  @@index([centroId, createdAt])
+  @@index([citaId])
+  @@index([estado])
 }

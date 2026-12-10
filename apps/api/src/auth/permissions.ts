@@ -12,13 +12,14 @@ export const ROLE_LABELS: Record<Role, string> = {
  * protege cada recurso con @Roles(); ambos parten de la misma matriz.
  */
 export const ROLE_PERMISSIONS: Record<Role, string[]> = {
-  PACIENTE: ['citas:ver', 'medicos:buscar', 'pagos:ver'],
+  PACIENTE: ['citas:ver', 'medicos:buscar', 'pagos:ver', 'pagos:pagar'],
   CENTRO_MEDICO: [
     'agenda:gestionar',
     'medicos:gestionar',
     'reportes:ver',
     'inventario:gestionar',
     'licencias:gestionar',
+    'pagos:ver',
   ],
   ADMIN: [
     'usuarios:gestionar',
@@ -27,6 +28,7 @@ export const ROLE_PERMISSIONS: Record<Role, string[]> = {
     'reportes:ver',
     'inventario:ver',
     'licencias:ver',
+    'pagos:ver',
   ],
 };
 

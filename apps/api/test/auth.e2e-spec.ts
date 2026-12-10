@@ -169,6 +169,7 @@ describe('Autenticación (e2e)', () => {
         'citas:ver',
         'medicos:buscar',
         'pagos:ver',
+        'pagos:pagar',
       ]);
       expect(await auditActions(ctx.prisma)).toEqual([
         AuditAction.LOGIN_SUCCESS,

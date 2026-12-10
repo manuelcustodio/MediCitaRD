@@ -57,6 +57,7 @@ import {
 import type { Role } from "@/lib/roles";
 import { cn } from "@/lib/utils";
 import { urlWhatsAppComprobante } from "@/lib/comprobante";
+import { PagarCitaButton } from "@/components/pagos/pagar-cita-button";
 import { ErrorBox } from "./error-box";
 import { EstadoBadge } from "./estado-badge";
 import { HistorialTimeline } from "./historial-timeline";
@@ -201,6 +202,7 @@ export function CitaDetalle({
                 </Button>
               </>
             )}
+            {esPaciente && <PagarCitaButton citaId={cita.id} />}
             {role === "ADMIN" ? (
               <p className="text-sm text-muted-foreground">
                 Vista de consulta. Las acciones las realizan el paciente y el centro médico.

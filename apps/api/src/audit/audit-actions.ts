@@ -41,6 +41,9 @@ export const AuditAction = {
   LICENCIA_DESACTIVADA: 'LICENCIA_DESACTIVADA',
   LICENCIA_ASIGNADA: 'LICENCIA_ASIGNADA',
   LICENCIA_LIBERADA: 'LICENCIA_LIBERADA',
+  // Épica 6: pagos
+  PAGO_COMPLETADO: 'PAGO_COMPLETADO',
+  PAGO_FALLIDO: 'PAGO_FALLIDO',
 } as const;
 
 export type AuditAction = (typeof AuditAction)[keyof typeof AuditAction];

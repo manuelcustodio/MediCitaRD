@@ -10,6 +10,7 @@ import { InventarioModule } from './inventario/inventario.module';
 import { LicenciasModule } from './licencias/licencias.module';
 import { MedicosModule } from './medicos/medicos.module';
 import { ModulesController } from './modules/modules.controller';
+import { PagosModule } from './pagos/pagos.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { ReportesModule } from './reportes/reportes.module';
 import { UsersModule } from './users/users.module';
@@ -26,6 +27,7 @@ import { UsersModule } from './users/users.module';
     ReportesModule,
     InventarioModule,
     LicenciasModule,
+    PagosModule,
   ],
   controllers: [HealthController, ModulesController],
   providers: [HealthService],

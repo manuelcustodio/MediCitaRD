@@ -1,19 +1,17 @@
-import { CreditCard } from "lucide-react";
 import type { Metadata } from "next";
-import { ModulePlaceholder } from "@/components/module-placeholder";
-import { apiServer } from "@/lib/api-server";
+import { PageHeader } from "@/components/layout/page-header";
+import { PagosPanel } from "@/components/pagos/pagos-panel";
 
 export const metadata: Metadata = { title: "Pagos" };
 
-export default async function PagosPage() {
-  const apiCheck = await apiServer<{ modulo: string; usuario: string }>("/modules/paciente");
+export default function PagosPacientePage() {
   return (
-    <ModulePlaceholder
-      title="Pagos"
-      description="Paga tus citas en línea y revisa tus comprobantes."
-      icon={CreditCard}
-      apiCheck={apiCheck}
-      upcoming={["Pago en línea con tarjeta", "Comprobantes descargables", "Historial de pagos"]}
-    />
+    <>
+      <PageHeader
+        title="Pagos"
+        description="Paga tus citas en el sandbox y consulta el historial de pagos."
+      />
+      <PagosPanel puedePagar citaDetalleBase="/paciente/citas" />
+    </>
   );
 }

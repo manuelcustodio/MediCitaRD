@@ -5,6 +5,7 @@
 - [Épica 3: Gestión Logística (inventario)](#épica-3-gestión-logística-inventario) (HU-16 a HU-21)
 - [Épica 4: Gestión de Negocios (software y licencias)](#épica-4-gestión-de-negocios-software-y-licencias) (HU-22 a HU-26)
 - [Épica 5: Gestión Cloud Services](#épica-5-gestión-cloud-services) (HU-27 a HU-30)
+- [Épica 6: Pagos en línea](#épica-6-pagos-en-línea) (HU-31 a HU-34)
 
 ## Épica 1: Configuración, gestión de usuarios y accesos
 
@@ -381,7 +382,7 @@ Se validan en la API (con la fila del recurso bloqueada), con mensajes en españ
 
 | Rol | Permisos |
 |---|---|
-| Paciente | `citas:ver`, `medicos:buscar`, `pagos:ver` |
+| Paciente | `citas:ver`, `medicos:buscar`, `pagos:ver`, `pagos:pagar` |
 | Centro médico | `agenda:gestionar`, `medicos:gestionar`, `reportes:ver`, `inventario:gestionar` |
 | Administrador | `usuarios:gestionar`, `auditoria:ver`, `operaciones:ver`, `reportes:ver`, `inventario:ver` |
 
@@ -440,7 +441,7 @@ Una historia se considera terminada cuando:
 
 **Épica 3:** órdenes de compra y proveedores, traslados entre centros, códigos de barras, inventarios físicos programados, reservas de equipos a futuro y notificaciones automáticas de alertas.
 
-**Épica 2:** pagos en línea, notificaciones (correo, SMS o WhatsApp), recordatorios automáticos, lista de espera, excepciones de horario (feriados y vacaciones del médico), varios horarios por día para un mismo médico y edición de citas por el administrador.
+**Épica 2 (fuera de alcance residual):** notificaciones push, recordatorios automáticos, lista de espera, excepciones de horario (feriados y vacaciones del médico), varios horarios por día para un mismo médico y edición de citas por el administrador.
 
 **Épica 1:** bloqueo por intentos fallidos, verificación de correo, recuperación de contraseña, autenticación multifactor, revocación de tokens en el servidor (lista negra) y permisos granulares editables desde la interfaz.
 
@@ -469,3 +470,48 @@ Una historia se considera terminada cuando:
 | CA-30.1 | Los errores no controlados (5xx) se registran en el log de la API con método, ruta y stack. |
 
 **Épica 5 (fuera de alcance):** observabilidad avanzada (APM, Sentry), autoscaling, CDN personalizado, multi-región y pipelines CI/CD con aprobación formal.
+
+---
+
+## Épica 6: Pagos en línea
+
+Pago sandbox de citas sin pasarela real. Códigos `PAG-########`. Tarjeta simulada: terminación `0000` → fallido; cualquier otra (p. ej. `4242`) → completado.
+
+### HU-31 — Pagar cita (paciente)
+
+Como paciente quiero pagar el costo de una cita confirmada o pendiente para dejarla como pagada.
+
+| ID | Criterio de aceptación |
+|----|------------------------|
+| CA-31.1 | `POST /api/pagos` con `citaId` + método (`TARJETA_SIMULADA` o `TRANSFERENCIA_SIMULADA`) crea un pago; si es exitoso queda `COMPLETADO` (sandbox) y la UI muestra la cita como pagada. |
+| CA-31.2 | No se puede pagar una cita ya pagada, cancelada o de otro paciente. |
+| CA-31.3 | En el detalle de la cita el paciente ve el botón **Pagar** con el monto en DOP. |
+
+### HU-32 — Historial de pagos (paciente)
+
+Como paciente quiero ver mis pagos y el detalle de cada uno.
+
+| ID | Criterio de aceptación |
+|----|------------------------|
+| CA-32.1 | `GET /api/pagos` lista solo mis pagos; `GET /api/pagos/:id` muestra detalle. |
+| CA-32.2 | La pantalla `/pagos` muestra código, monto, estado y enlace a la cita. |
+
+### HU-33 — Pagos del centro
+
+Como operador del centro quiero ver los pagos asociados a citas de mi centro.
+
+| ID | Criterio de aceptación |
+|----|------------------------|
+| CA-33.1 | Con permiso `pagos:ver`, el centro lista pagos de sus citas. |
+| CA-33.2 | No ve pagos de otros centros. |
+
+### HU-34 — Administración y auditoría de pagos
+
+Como administrador quiero listar todos los pagos y ver eventos en auditoría.
+
+| ID | Criterio de aceptación |
+|----|------------------------|
+| CA-34.1 | Admin con `pagos:ver` lista todos los pagos; puede filtrar por estado. |
+| CA-34.2 | Un pago completado genera evento de auditoría `PAGO_COMPLETADO`. |
+
+**Épica 6 (fuera de alcance):** Stripe/Azul/Cardnet, reembolsos automáticos, facturación fiscal NCF, webhooks de pasarela.

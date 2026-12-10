@@ -1,4 +1,4 @@
-# Arquitectura: MediCita RD (Épicas 1, 2 y 3)
+# Arquitectura: MediCita RD (Épicas 1–6)
 
 ## Vista general
 
@@ -83,7 +83,7 @@ sequenceDiagram
 | `app/(app)/layout.tsx` | Área autenticada: consulta `/auth/me` y pinta `AppShell` (barra lateral o menú de celular según el rol). |
 | `app/(app)/paciente/citas`, `citas/[id]` | Mis citas (Próximas e Historial) y detalle con historial, reprogramar, editar y cancelar. |
 | `app/(app)/paciente/buscar-medico`, `buscar-medico/[id]` | Búsqueda por especialidad, y perfil del médico con selector de turnos libres y confirmación con resumen y costo. |
-| `app/(app)/paciente/pagos` | Pagos (provisional). |
+| `app/(app)/paciente/pagos` | Pagos sandbox (Épica 6). |
 | `app/(app)/centro/agenda`, `agenda/[id]` | Agenda del centro con filtros, y detalle con confirmar, reprogramar, cerrar, cancelar y la línea de tiempo. |
 | `app/(app)/centro/medicos` | Médicos y horarios (CRUD, activar y desactivar). |
 | `app/(app)/centro/reportes`, `reportes/imprimir` | Reporte de su centro y vista imprimible. |

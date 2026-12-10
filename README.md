@@ -28,8 +28,7 @@ Este repositorio contiene:
 - **Épica 3: Gestión Logística (inventario).** Insumos con lotes y vencimientos, y equipos con estado; entradas, salidas (FEFO), ajustes, asignaciones y devoluciones con reglas de negocio (L1 a L10); consumo de insumos en las citas atendidas; alertas de bajo stock y vencimiento; historial de movimientos inmutable, y reportes de existencias y de movimientos con descarga CSV.
 - **Épica 4: Gestión de Negocios (software y licencias).** Catálogo de software por centro; licencias con asientos y vigencia; asignación a médicos, equipos o áreas; alertas de vencimiento y sin asientos; liberaciones con historial, y reportes de uso/vigencia con CSV.
 - **Épica 5: Gestión Cloud Services.** Entorno de prueba público (Vercel + Render + Neon), configuración por variables de entorno, health/readiness con comprobación de base de datos y registro básico de errores 5xx.
-
-El módulo de pagos sigue como pantalla provisional.
+- **Épica 6: Pagos en línea.** Pago sandbox de citas (tarjeta/transferencia simulada), historial por paciente/centro/admin, comprobante de estado Pagada; sin pasarela real (…0000 rechaza, otras completan).
 
 ## Entorno de prueba público
 
@@ -46,9 +45,9 @@ Guía paso a paso: [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
 | Rol | Pantallas |
 |---|---|
 | Público (sin sesión) | **Landing** con propuesta de valor · **Directorio de médicos** (`/medicos`) → perfil → CTA Agendar |
-| Paciente | **Mis citas** → detalle con **comprobante PDF/WhatsApp**, reprogramar, editar y cancelar · **Buscar médico** → agendar · Pagos (provisional) |
-| Centro médico | **Métricas** (panel de negocio) · **Agenda** · **Médicos y horarios** · **Inventario** · **Licencias** · comprobante de cita |
-| Administrador | **Métricas** globales · **Usuarios y roles** · **Operaciones** · **Licencias** · **Auditoría** |
+| Paciente | **Mis citas** → detalle con **comprobante PDF/WhatsApp** y **pagar (sandbox)** · **Buscar médico** → agendar · **Pagos** |
+| Centro médico | **Métricas** · **Agenda** · **Médicos y horarios** · **Pagos** recibidos · **Inventario** · **Licencias** |
+| Administrador | **Métricas** globales · **Usuarios y roles** · **Operaciones** · **Pagos** · **Licencias** · **Auditoría** |
 
 El guion de la demo de cada épica está en [docs/DEMO.md](docs/DEMO.md).
 
@@ -202,7 +201,7 @@ npm test
 
 - En producción la API se niega a arrancar con los secretos de ejemplo o sin `WEB_URL`, y la cookie de sesión es `Secure`.
 
-**Fuera del alcance:** pagos en línea, órdenes de compra y traslados entre centros, notificaciones, bloqueo por intentos fallidos, verificación de correo, recuperación de contraseña, MFA, revocación de tokens en el servidor, APM/Sentry y multi-región.
+**Fuera del alcance:** pasarela de pago real (Stripe/Azul/Cardnet), órdenes de compra y traslados entre centros, notificaciones push, bloqueo por intentos fallidos, verificación de correo, recuperación de contraseña, MFA, revocación de tokens en el servidor, APM/Sentry y multi-región.
 
 ## Estructura
 

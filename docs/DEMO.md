@@ -5,6 +5,7 @@
 - [Épica 3: Gestión Logística (inventario)](#épica-3-gestión-logística-inventario-10-a-12-minutos) (10 a 12 minutos)
 - [Épica 4: Gestión de Negocios (licencias)](#épica-4-gestión-de-negocios-licencias-8-a-10-minutos) (8 a 10 minutos)
 - [Épica 5: Gestión Cloud Services](#épica-5-gestión-cloud-services-6-a-8-minutos) (6 a 8 minutos)
+- [Épica 6: Pagos en línea](#épica-6-pagos-en-línea-6-a-8-minutos) (6 a 8 minutos)
 
 # Épica 1: Gestión de usuarios y accesos (8 a 10 minutos)
 
@@ -56,7 +57,7 @@ Abrir <http://localhost:3000>. *"MediCita RD: Tu salud, nuestra prioridad. Esta 
 
 ## 3. Restricción de funcionalidades según el perfil (1 min)
 
-1. Ventana B (paciente): el menú muestra solo **Mis citas, Buscar médico y Pagos**. Al pie de **Pagos** (módulo provisional): *"Acceso verificado por la API: módulo Paciente…"*. La API también valida el rol.
+1. Ventana B (paciente): el menú muestra **Mis citas, Buscar médico y Pagos** (sandbox real, Épica 6).
 2. Cerrar sesión y entrar como `centro@medicita.local` → solo **Agenda del centro, Médicos y horarios, Inventario y Reportes**.
 3. Ventana A: entrar como `admin@medicita.local` → solo **Usuarios y roles, Operaciones, Reportes, Inventario y Auditoría**.
 4. *(Opcional)* Reducir la ventana o usar las herramientas de desarrollo en modo celular: el menú pasa a un botón ☰.
@@ -425,3 +426,17 @@ La épica demuestra el **entorno de prueba en la nube**: web, API, base de datos
 4. Explicar la **configuración externa**: variables en Render y Vercel (sin secretos en el repo); plantilla `.env.production.example`.
 5. Mencionar el **registro de errores**: filtro global que loguea fallos 5xx en los logs de Render.
 6. Opcional: un push a `main` redespliega Vercel y Render solos.
+
+# Épica 6: Pagos en línea (6 a 8 minutos)
+
+Sandbox sin pasarela real: tarjeta `…0000` falla; `…4242` (u otra) completa el pago (`PAG-####`, estado Pagada en UI).
+
+## Guion
+
+1. **Paciente** → **Mis citas** → abrir una cita confirmada/pendiente → **Pagar cita** (sandbox con `4242`).
+2. Verificar toast de éxito y badge **Pagada** / código `PAG-####`.
+3. Ir a **Pagos**: historial con monto, método y enlace a la cita.
+4. Opcional: intentar pagar de nuevo → la API rechaza (ya pagada).
+5. **Centro** → **Pagos**: ve los pagos de sus citas.
+6. **Admin** → **Pagos** + **Auditoría**: evento `PAGO_COMPLETADO`.
+7. Mencionar: **no hay cobro real**; es demo sandbox (Épica 6).
