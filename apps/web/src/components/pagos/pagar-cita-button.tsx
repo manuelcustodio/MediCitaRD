@@ -1,18 +1,21 @@
 "use client";
 
 import { CreditCard, Loader2 } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { api, ApiError } from "@/lib/api-client";
 import { formatDop } from "@/lib/citas";
 import type { EstadoPagoCita, Pago } from "@/lib/pagos";
+import { leerTarjetaSandbox } from "@/lib/tarjeta-sandbox";
 
 /** Botón de pago sandbox en el detalle de la cita (solo paciente). */
 export function PagarCitaButton({ citaId }: { citaId: string }) {
   const [info, setInfo] = useState<EstadoPagoCita | null>(null);
   const [loading, setLoading] = useState(true);
   const [pagando, setPagando] = useState(false);
+  const [tieneTarjeta, setTieneTarjeta] = useState(false);
 
   function refrescar() {
     setLoading(true);
@@ -23,11 +26,17 @@ export function PagarCitaButton({ citaId }: { citaId: string }) {
   }
 
   useEffect(() => {
+    setTieneTarjeta(!!leerTarjetaSandbox());
     refrescar();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [citaId]);
 
   async function pagar() {
+    const tarjeta = leerTarjetaSandbox();
+    if (!tarjeta) {
+      toast.error("Registra una tarjeta en Pagos primero.");
+      return;
+    }
     setPagando(true);
     try {
       const pago = await api<Pago>("/pagos", {
@@ -35,7 +44,7 @@ export function PagarCitaButton({ citaId }: { citaId: string }) {
         body: JSON.stringify({
           citaId,
           metodo: "TARJETA_SIMULADA",
-          tarjetaUltimos4: "4242",
+          tarjetaUltimos4: tarjeta.ultimos4,
         }),
       });
       if (pago.estado === "COMPLETADO") {
@@ -74,6 +83,17 @@ export function PagarCitaButton({ citaId }: { citaId: string }) {
       <p className="text-sm text-muted-foreground">
         Esta cita no admite pago en su estado actual.
       </p>
+    );
+  }
+
+  if (!tieneTarjeta) {
+    return (
+      <Button asChild variant="outline" className="h-11 w-full justify-start rounded-xl">
+        <Link href="/paciente/pagos">
+          <CreditCard className="size-4" />
+          Registrar tarjeta para pagar · {formatDop(info.costo)}
+        </Link>
+      </Button>
     );
   }
 
