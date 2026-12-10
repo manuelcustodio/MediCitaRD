@@ -1,6 +1,7 @@
 import {
   BarChart3,
   CalendarCheck,
+  Check,
   Cloud,
   CreditCard,
   FileText,
@@ -13,6 +14,7 @@ import { Logo, TAGLINE } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { ROLE_HOME } from "@/lib/roles";
 import { AUTH_COOKIE, verifySession } from "@/lib/session";
+import { cn } from "@/lib/utils";
 
 const FEATURES = [
   {
@@ -47,6 +49,46 @@ const FEATURES = [
   },
 ];
 
+const PLANS = [
+  {
+    id: "centro",
+    name: "Centro",
+    price: "RD$4,990",
+    period: "/ mes",
+    blurb: "Para una clínica o centro ambulatorio que quiere digitalizar la agenda.",
+    featured: false,
+    cta: "Empezar como centro",
+    href: "/registro",
+    items: [
+      "Agenda de médicos y turnos",
+      "Hasta 10 médicos activos",
+      "Citas, estados e historial",
+      "Comprobante PDF / WhatsApp",
+      "Panel de métricas del centro",
+      "Soporte por correo",
+    ],
+  },
+  {
+    id: "pro",
+    name: "Pro",
+    price: "RD$9,990",
+    period: "/ mes",
+    blurb: "Para centros que operan inventario, licencias y quieren crecer con datos.",
+    featured: true,
+    cta: "Elegir Pro",
+    href: "/registro",
+    items: [
+      "Todo lo de Centro",
+      "Médicos ilimitados",
+      "Inventario FEFO y alertas",
+      "Gestión de licencias de software",
+      "Reportes CSV y ocupación",
+      "Roles, auditoría y multi-usuario",
+      "Prioridad en onboarding",
+    ],
+  },
+] as const;
+
 export default async function HomePage() {
   const session = await verifySession((await cookies()).get(AUTH_COOKIE)?.value);
 
@@ -55,6 +97,9 @@ export default async function HomePage() {
       <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
         <Logo size="sm" />
         <div className="flex items-center gap-2">
+          <Button asChild variant="ghost" size="sm" className="font-semibold text-brand">
+            <Link href="/#planes">Planes</Link>
+          </Button>
           <Button asChild variant="ghost" size="sm" className="font-semibold text-brand">
             <Link href="/medicos">Ver médicos</Link>
           </Button>
@@ -170,6 +215,86 @@ export default async function HomePage() {
               <p className="mt-1 text-sm text-muted-foreground">{text}</p>
             </div>
           ))}
+        </section>
+
+        <section id="planes" className="mt-14 scroll-mt-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-semibold text-brand">Planes para centros médicos</p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-brand-dark">
+              Precios simples. Valor de negocio claro.
+            </h2>
+            <p className="mt-2 text-muted-foreground">
+              Modelo SaaS B2B en DOP. El paciente agenda gratis; el centro paga la plataforma que
+              opera y mide su consulta.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-5 lg:grid-cols-2">
+            {PLANS.map((plan) => (
+              <div
+                key={plan.id}
+                className={cn(
+                  "flex flex-col rounded-3xl p-6 shadow-sm sm:p-8",
+                  plan.featured
+                    ? "bg-brand text-white shadow-brand/25"
+                    : "bg-white text-brand-dark",
+                )}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-xl font-bold">{plan.name}</h3>
+                  {plan.featured && (
+                    <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold">
+                      Recomendado
+                    </span>
+                  )}
+                </div>
+                <p
+                  className={cn(
+                    "mt-2 text-sm",
+                    plan.featured ? "text-white/85" : "text-muted-foreground",
+                  )}
+                >
+                  {plan.blurb}
+                </p>
+                <p className="mt-5 flex items-baseline gap-1">
+                  <span className="text-4xl font-extrabold tracking-tight">{plan.price}</span>
+                  <span className={cn("text-sm", plan.featured ? "text-white/80" : "text-muted-foreground")}>
+                    {plan.period}
+                  </span>
+                </p>
+                <ul className="mt-6 flex-1 space-y-2.5">
+                  {plan.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm">
+                      <Check
+                        className={cn(
+                          "mt-0.5 size-4 shrink-0",
+                          plan.featured ? "text-white" : "text-brand",
+                        )}
+                      />
+                      <span className={plan.featured ? "text-white/95" : "text-muted-foreground"}>
+                        {item}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <Button
+                  asChild
+                  size="lg"
+                  className={cn(
+                    "mt-8 h-12 w-full rounded-xl font-semibold",
+                    plan.featured
+                      ? "bg-white text-brand hover:bg-white/90"
+                      : "bg-brand text-white hover:bg-brand/90",
+                  )}
+                >
+                  <Link href={plan.href}>{plan.cta}</Link>
+                </Button>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-center text-xs text-muted-foreground">
+            Precios de lanzamiento para el pitch comercial. La demo pública actual incluye las
+            capacidades Pro para evaluación.
+          </p>
         </section>
       </main>
 
